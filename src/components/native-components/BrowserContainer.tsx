@@ -1,5 +1,5 @@
-import { findModuleChild } from "decky-frontend-lib"
 import { VFC } from "react"
+import { findInModulesOrScopes } from '../../lib/moduleCompat'
 
 interface BrowserContainerProps {
     browser: any
@@ -11,7 +11,7 @@ interface BrowserContainerProps {
     autoFocus?: boolean
 }
 
-export const BrowserContainer: VFC<BrowserContainerProps> = findModuleChild((mod) => {
+export const BrowserContainer: VFC<BrowserContainerProps> = findInModulesOrScopes((mod) => {
     if (typeof mod !== 'object') return undefined;
     for (let prop in mod) {
         if (typeof mod[prop] === 'function') {
@@ -19,5 +19,5 @@ export const BrowserContainer: VFC<BrowserContainerProps> = findModuleChild((mod
             if (f.includes('displayURLBar') && f.includes('BExternalTriggeredLoad()')) return mod[prop];
         }
     }
-})
+}) as VFC<BrowserContainerProps>
 

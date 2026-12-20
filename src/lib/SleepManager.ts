@@ -1,11 +1,12 @@
-import { findModuleChild } from 'decky-frontend-lib';
+import { findInModulesOrScopes } from './moduleCompat';
 
 interface SleepManager {
   RegisterForNotifyResumeFromSuspend: (cb: () => void) => { unregister: () => void };
 }
 
-export const sleepManager = findModuleChild((mod) => {
+export const sleepManager = findInModulesOrScopes((mod) => {
     if (typeof mod !== 'object') return undefined
+    if (typeof mod.RegisterForNotifyResumeFromSuspend === 'function') return mod;
     for (const prop in mod) {
         if (mod[prop]?.RegisterForNotifyResumeFromSuspend) return mod[prop];
     }
