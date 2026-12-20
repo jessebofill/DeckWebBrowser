@@ -6,8 +6,14 @@ import aiohttp
 import aiohttp.web
 import aiohttp.web_middlewares
 import decky_plugin
-from injector import get_tab, get_gamepadui_tab, Tab
-from settings import SettingsManager
+try:
+    from injector import get_tab, get_gamepadui_tab, Tab
+except ModuleNotFoundError:
+    from decky_loader.injector import get_tab, get_gamepadui_tab, Tab
+try:
+    from settings import SettingsManager
+except ModuleNotFoundError:
+    from decky_loader.settings import SettingsManager
 from typing import Dict, TypedDict
 
 settingsDir = os.environ["DECKY_PLUGIN_SETTINGS_DIR"]
