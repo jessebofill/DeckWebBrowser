@@ -1,5 +1,7 @@
 import { findClassModule } from 'decky-frontend-lib'
 
+const deckyClasses = (window as any).DFL ?? {};
+
 export const classes = {
     tabbedBrowserContainer: 'tabbedBrowserContainer',
     destructiveModal: 'destructiveModal',
@@ -78,6 +80,6 @@ type BrowserClasses = Record<
     string
 >;
 
-export const spinnerClasses = findClassModule(m => !!m['SpinnerLoaderContainer']) as SteamSpinnerClasses;
-export const searchBarClasses = findClassModule(m => !!m['SearchAndTitleContainer']) as SearchBarClasses;
-export const browserClasses = findClassModule(m => !!m['MainBrowserContainer']) as BrowserClasses;
+export const spinnerClasses = (findClassModule(m => !!m['SpinnerLoaderContainer']) ?? deckyClasses.steamSpinnerClasses) as SteamSpinnerClasses;
+export const searchBarClasses = (findClassModule(m => !!m['SearchAndTitleContainer']) ?? deckyClasses.searchBarClasses) as SearchBarClasses;
+export const browserClasses = (findClassModule(m => !!m['MainBrowserContainer']) ?? deckyClasses.mainBrowserClasses) as BrowserClasses;
