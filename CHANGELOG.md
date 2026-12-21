@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- The browser opens again on the new Steam client (SteamOS 3.9.8, Decky 4), where it crashed with an error page.
+- The on-screen keyboard no longer opens hidden behind the page with the Transparent Keyboard theme.
+
 ## 1.4.3-3 (2026-10-18)
 
 - The Menu Position numbers now match where Browser appears in the Steam menu, counting other plugins' entries and skipping entries a theme hides.

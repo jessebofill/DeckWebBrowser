@@ -64,9 +64,9 @@ export const SearchBarInput: VFC<SearchInputProps> = ({ tabManager }) => {
     return (
         <>
             <style>{`
-                .${browserClasses.InputSupportLevel} {
+                ${browserClasses.InputSupportLevel ? `.${browserClasses.InputSupportLevel} {
                     display: none !important;
-                }
+                }` : ''}
                 .${searchBarClasses.SearchBox} {
                     transition-timing-function: ease-in;
                 }

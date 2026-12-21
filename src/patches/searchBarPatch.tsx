@@ -39,7 +39,7 @@ export const patchSearchBar = async () => {
             const res = findLocation(ret, node => {
                 if (!node.type) return false
                 const fnString = node.type.toString?.()
-                return fnString?.includes('GamepadUI.Search.Root') && fnString?.includes('SearchBox')
+                return fnString?.includes('GamepadUI.Search.Root') && (fnString?.includes('SearchBox') || fnString?.includes('strEnterKeyLabel'))
             })
             if (res) {
                 const [parent, key] = res

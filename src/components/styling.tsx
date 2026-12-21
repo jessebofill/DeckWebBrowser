@@ -47,16 +47,17 @@ export const BrowserStyling: VFC<{}> = () => {
         bottom: var(--gamepadui-current-footer-height);
         padding: 0;
     }
-    .${classes.tabbedBrowserContainer} .${browserClasses.ExternalBrowserContainer} {
+    .${classes.tabbedBrowserContainer} .${browserClasses?.ExternalBrowserContainer} {
         background: linear-gradient(to bottom, #060709 .5%, #1d2027 40%);
         top: ${status.noTabBar ? '0' : tabBarHeight}px;
     }
+    ${spinnerClasses ? `
     .${classes.tabbedBrowserContainer} .${spinnerClasses.ContainerBackground} {
         background: transparent;
     }
     .${classes.tabbedBrowserContainer} .${spinnerClasses.LoadingStatus} {
         display: none;
-    }
+    }` : ''}
     .${classes.destructiveModal} button.${gamepadDialogClasses.Button}.DialogButton.gpfocus.Primary {
         background: #de3618;
         color: #fff

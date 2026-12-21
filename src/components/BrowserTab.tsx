@@ -73,7 +73,7 @@ export const BrowserTab: VFC<BrowserTabProps> = (props: BrowserTabProps) => {
         >
             <BrowserContainer
                 browser={browser}
-                className={browserClasses.ExternalBrowserContainer}
+                className={browserClasses?.ExternalBrowserContainer}
                 visible={tabManager.activeTab === tabId}
                 hideForModals={true}
                 external={true}

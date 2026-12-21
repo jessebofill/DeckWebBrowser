@@ -19,7 +19,7 @@ export const killBrowser = async (onClose?: () => void) => {
 }
 
 export function playUISound(path: SFXPath) {
-    if (settingsStore?.m_ClientSettings?.enable_ui_sounds) GamepadUIAudio.AudioPlaybackManager.PlayAudioURL(path);
+    if (settingsStore?.m_ClientSettings?.enable_ui_sounds) GamepadUIAudio?.AudioPlaybackManager.PlayAudioURL(path);
 }
 
 export function addClasses(...strings: any[]) {
