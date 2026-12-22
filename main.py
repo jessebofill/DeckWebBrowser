@@ -104,21 +104,16 @@ class Plugin:
                 await tab.open_websocket()
                 decky_plugin.logger.info(f'Connected cdp ws {tab.ws_url}')
                 await self.add_client_script(self, tab, frontend_id)
-                async for msg in tab.websocket:
-                    if msg.type == aiohttp.WSMsgType.CLOSE:
-                        raise ValueError('WebSocket connection closed')
-                    elif msg.type == aiohttp.WSMsgType.ERROR:
-                        raise ValueError(f'WebSocket error: {msg.data}')
-                    elif msg.type == aiohttp.WSMsgType.TEXT:
-                        message_data = json.loads(msg.data)
-                        if (message_data.get("method") == "Inspector.detached" and message_data.get("params", {}).get("reason") == "target_closed"):
-                            decky_plugin.logger.info(f"Target closed detected for {frontend_id}, removing tab")
-                            del self.ws_server.api_keys[frontend_id]
-                            await tab.close_websocket()
-                            tabs.pop(frontend_id, None)
-                            already_removed = True
-                            break
-                    
+                # Decky 4 reads the socket itself, so reading tab.websocket here fails
+                async for message_data in tab.listen_for_message():
+                    if (message_data.get("method") == "Inspector.detached" and message_data.get("params", {}).get("reason") == "target_closed"):
+                        decky_plugin.logger.info(f"Target closed detected for {frontend_id}, removing tab")
+                        del self.ws_server.api_keys[frontend_id]
+                        await tab.close_websocket()
+                        tabs.pop(frontend_id, None)
+                        already_removed = True
+                        break
+
             except (aiohttp.ClientConnectionError, aiohttp.WSServerHandshakeError, ValueError) as e:
                 decky_plugin.logger.info(f"Target cdp ws {tab.ws_url} error: {e}")
             except Exception as e:

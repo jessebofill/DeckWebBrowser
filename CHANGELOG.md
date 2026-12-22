@@ -6,6 +6,7 @@
 
 - The browser opens again on the new Steam client (SteamOS 3.9.8, Decky 4), where it crashed with an error page.
 - The on-screen keyboard no longer opens hidden behind the page with the Transparent Keyboard theme.
+- Browser tabs stay connected on Decky 4 instead of dropping and reconnecting every 5 seconds.
 
 ## 1.4.3-3 (2026-10-18)
 
