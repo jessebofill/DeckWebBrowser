@@ -11,5 +11,5 @@
     "description": "A web browser with multiple features including tabs!, limited gamepad support, favorites and a multifunction search/url bar.",
     "image": "https://raw.githubusercontent.com/jessebofill/DeckWebBrowser/master/assets/screenshots/main.png"
   },
-  "Changelog": "## 1.4.3-3 (2026-10-18)\n\n- The Menu Position numbers now match where Browser appears in the Steam menu, counting other plugins' entries and skipping entries a theme hides.\n\n### Fixes\n\n- The browser works again on Decky Loader 3.3.0, where its settings, favourites and history stopped loading.\n- The Browser entry lands in the right place alongside Spotify and Discord with themes that hide menu entries, wherever it's placed.\n- When Spotify or Discord is set to the same menu position as Browser, Browser keeps its spot and theirs goes right below it.\n- After Web Browser reloads or updates, the Browser entry goes straight to your chosen menu position instead of starting in the default one."
+  "Changelog": "## 1.4.3-4 (2026-12-21)\n\n### Fixes\n\n- The browser opens again on the new Steam client (SteamOS 3.9.8, Decky 4), where it crashed with an error page.\n- The on-screen keyboard no longer opens hidden behind the page with the Transparent Keyboard theme.\n- Browser tabs stay connected on Decky 4 instead of dropping and reconnecting every 5 seconds."
 }
