@@ -3,8 +3,13 @@
   "author": "Jesse Bofill",
   "flags": [],
   "publish": {
-    "tags": ["browser", "web", "internet"],
+    "tags": [
+      "browser",
+      "web",
+      "internet"
+    ],
     "description": "A web browser with multiple features including tabs!, limited gamepad support, favorites and a multifunction search/url bar.",
     "image": "https://raw.githubusercontent.com/jessebofill/DeckWebBrowser/master/assets/screenshots/main.png"
-  }
+  },
+  "Changelog": "## 1.4.3-4 (2026-12-21)\n\n### Fixes\n\n- The browser opens again on the new Steam client (SteamOS 3.9.8, Decky 4), where it crashed with an error page.\n- The on-screen keyboard no longer opens hidden behind the page with the Transparent Keyboard theme.\n- Browser tabs stay connected on Decky 4 instead of dropping and reconnecting every 5 seconds."
 }

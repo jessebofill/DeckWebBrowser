@@ -1,5 +1,6 @@
 import { findModuleChild } from "decky-frontend-lib"
 import { VFC } from "react"
+import { findBySource } from "../../lib/steamScope"
 
 interface BrowserContainerProps {
     browser: any
@@ -19,5 +20,4 @@ export const BrowserContainer: VFC<BrowserContainerProps> = findModuleChild((mod
             if (f.includes('displayURLBar') && f.includes('BExternalTriggeredLoad()')) return mod[prop];
         }
     }
-})
-
+}) ?? findBySource('displayURLBar', 'BExternalTriggeredLoad()')?.[1]
